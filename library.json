@@ -1,0 +1,42 @@
+{
+  "Books": [
+    [
+      "Exercise books (pack of 10)",
+      3500
+    ],
+    [
+      "Pencils, eraser, sharpener",
+      1000
+    ]
+  ],
+  "Bags": [
+    [
+      "School bag",
+      8000
+    ],
+    [
+      "Water bottle",
+      2000
+    ]
+  ],
+  "Uniforms": [
+    [
+      "One set of uniform",
+      7000
+    ],
+    [
+      "School socks (3 pairs)",
+      1500
+    ]
+  ],
+  "Lunch": [
+    [
+      "Lunch box",
+      3000
+    ],
+    [
+      "Spoon and fork set",
+      800
+    ]
+  ]
+}

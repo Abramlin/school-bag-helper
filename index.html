@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>School Bag Helper</title>
+<meta name="claude:search" content="A back-to-school shopping helper for Nigerian parents. Tap a category to see sample prices, or tap the dancing child to ask a question. Bright, simple phone layout.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eef6ff;--card:#fff;--ink:#14304a;--green:#0b6b4f;--yellow:#ffc93c;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d2b;--card:#1a2d40;--ink:#eef6ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1d2b;--card:#1a2d40;--ink:#eef6ff;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Nunito,sans-serif}
+main{max-width:430px;margin:auto;padding:16px 16px 200px}
+header{background:var(--green);color:#fff;border-radius:24px 24px 6px 6px;padding:22px;border-bottom:10px solid var(--yellow)}
+h1{font:700 34px/1.1 'Baloo 2',sans-serif;margin:0 0 4px}header p{margin:0}
+h2{font:700 22px 'Baloo 2',sans-serif;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,input{font:800 17px Nunito,sans-serif}
+button{cursor:pointer;border:0;color:var(--ink);background:var(--card);border-radius:16px;padding:14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yellow)}
+.grid button{border-bottom:5px solid var(--green);font-size:18px}.grid span{display:block;font-size:40px}
+#list{background:var(--card);border-radius:16px;padding:4px 16px;margin-top:14px}
+#list div{display:flex;justify-content:space-between;padding:10px 0}
+small{opacity:.8}
+#kid{position:fixed;right:12px;bottom:env(safe-area-inset-bottom,0);background:none;padding:0;text-align:center}
+#say{display:block;background:var(--yellow);color:#14304a;border-radius:18px 18px 4px 18px;padding:8px 14px;width:180px;min-height:42px}
+#kid svg{width:96px;animation:dance 1.2s ease-in-out infinite;transform-origin:bottom}
+@keyframes dance{25%{transform:rotate(-9deg) translateY(-8px)}75%{transform:rotate(9deg) translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){#kid svg{animation:none}}
+dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);width:min(94vw,420px);padding:18px}
+input{width:100%;padding:14px;border-radius:14px;border:2px solid var(--green);background:var(--bg);color:var(--ink)}
+.send{background:var(--green);color:#fff;width:100%;margin-top:10px}
+</style></head><body>
+<main>
+<header><h1>School Bag Helper</h1><p>Back to school, made easy for mum.</p></header>
+<h2>What do you need?</h2>
+<div class="grid">
+<button data-c="Books"><span>📚</span>Books</button><button data-c="Bags"><span>🎒</span>Bags</button>
+<button data-c="Uniforms"><span>👕</span>Uniforms</button><button data-c="Lunch"><span>🍱</span>Lunch box</button>
+</div>
+<div id="list" aria-live="polite"><p>Tap a picture to see prices.</p></div>
+<p><small>Sample prices for testing. Check your market before you buy.</small></p>
+</main>
+<button id="kid" aria-label="Ask me anything"><span id="say"></span>
+<svg viewBox="0 0 100 130" aria-hidden="true"><g stroke="#7a4a2b" stroke-width="9" stroke-linecap="round" fill="none"><path d="M32 72L10 50M68 72l22-22M40 102v22M60 102v22"/></g><path d="M32 66h36l6 40H26z" fill="#0b6b4f"/><circle cx="50" cy="40" r="25" fill="#8d5a36"/><g fill="#1d120c"><circle cx="30" cy="18" r="11"/><circle cx="70" cy="18" r="11"/><path d="M25 38q2-26 25-25t25 25q-25-18-50 0"/><circle cx="41" cy="41" r="3"/><circle cx="59" cy="41" r="3"/></g><path d="M40 50q10 10 20 0" stroke="#fff" stroke-width="4" fill="none"/></svg></button>
+<dialog id="box"><h2 style="margin-top:0">Ask me anything about school</h2>
+<p id="ans" aria-live="polite">Try: “How much is a school bag?”</p>
+<form id="f"><input id="q" placeholder="Type your question here" aria-label="Your question" required><button class="send">Send</button></form>
+<button class="send" id="x" style="background:none;color:inherit">Close</button></dialog>
+<script>
+// The Nigerian library: edit these sample facts and prices.
+let LIB={Books:[],Bags:[],Uniforms:[],Lunch:[]};
+fetch("library.json",{cache:"no-store"}).then(r=>r.json()).then(d=>LIB=d).catch(()=>list.textContent="Could not load prices. Refresh the page.");
+const WORDS={Books:/book|pencil/i,Bags:/bag|bottle/i,Uniforms:/uniform|sock/i,Lunch:/lunch|spoon|food flask/i};
+const naira=n=>"₦"+n.toLocaleString("en-NG");
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{list.innerHTML=LIB[b.dataset.c].map(([n,p])=>`<div><span>${n}</span><b>${naira(p)}</b></div>`).join("")});
+kid.onclick=()=>box.showModal();x.onclick=()=>box.close();
+f.onsubmit=e=>{e.preventDefault();const hit=Object.keys(WORDS).filter(k=>WORDS[k].test(q.value));
+ans.textContent=hit.length?hit.flatMap(k=>LIB[k]).map(([n,p])=>n+": "+naira(p)).join(". ")+". These are sample prices.":"I don’t know that yet. Ask me about books, bags, uniforms or lunch boxes."};
+let i=0;const T="Ask me anything!";setInterval(()=>{i=(i+1)%(T.length+12);say.textContent=T.slice(0,i)},130);
+</script></body></html>
