@@ -2,7 +2,8 @@
   "Books": [
     [
       "Exercise books (pack of 10)",
-      3500
+      3500,
+      0
     ],
     [
       "Pencils, eraser, sharpener",
@@ -12,7 +13,8 @@
   "Bags": [
     [
       "School bag",
-      8000
+      4000,
+      85000
     ],
     [
       "Water bottle",
@@ -22,21 +24,25 @@
   "Uniforms": [
     [
       "One set of uniform",
-      7000
+      7000,
+      120000
     ],
     [
       "School socks (3 pairs)",
-      1500
+      1500,
+      10000
     ]
   ],
   "Lunch": [
     [
       "Lunch box",
-      3000
+      3000,
+      50000
     ],
     [
       "Spoon and fork set",
-      800
+      800,
+      10000
     ]
   ]
 }
