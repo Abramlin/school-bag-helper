@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>School Bag Admin</title>
-<style>body{font:16px sans-serif;max-width:430px;margin:auto;padding:16px;background:#eef6ff;color:#14304a}h1{color:#0b6b4f}.row{display:flex;gap:6px;margin:6px 0}input{font:inherit;padding:10px;min-width:0;border:1px solid #0b6b4f;border-radius:8px}.row input:first-child{flex:1}.row input+input{width:90px}button{font:inherit;padding:10px;border:0;border-radius:8px;background:#ffc93c;color:#14304a}#save{width:100%;margin-top:20px;background:#0b6b4f;color:#fff}</style></head><body>
+<style>body{font:16px sans-serif;max-width:430px;margin:auto;padding:16px;background:#eef6ff;color:#14304a}h1{color:#0b6b4f}.row{display:flex;gap:6px;margin:6px 0}input{font:inherit;padding:10px;min-width:0;border:1px solid #0b6b4f;border-radius:8px}.row input:first-child{flex:1}.row input+input{width:90px}button{font:inherit;padding:10px;border:0;border-radius:8px;background:#ffc93c;color:#14304a}#save{width:100%;margin-top:20px;background:#0b6b4f;color:#fff}</style></head><body class="locked"><style>body.locked>:not(#lock){display:none}body:not(.locked)>#lock{display:none}#lock input,#lock button{width:100%;box-sizing:border-box;margin-top:10px}</style><div id="lock"><h1>Admin only</h1><input id="pass" type="password" placeholder="Paste your GitHub token"><button id="unlock">Unlock</button><p id="why"></p></div>
 <h1>Library admin</h1><p>Edit items and prices, then download the file and upload it to GitHub.</p><div id="app">Loading…</div><input id="token" type="password" placeholder="Paste GitHub token" style="width:100%;box-sizing:border-box;margin-top:20px"><button id="save" disabled>Save prices</button><p id="status" aria-live="polite"></p>
 <script>
 let lib;
@@ -21,4 +21,12 @@ if(!res.ok)throw res.status;
 document.getElementById("status").textContent="Saved ✅ The site updates in a few minutes.";
 }catch(e){document.getElementById("status").textContent="Not saved. Check your token and internet. ("+e+")"}
 save.disabled=false};
-</script></body></html>
+</script><script>
+document.getElementById("unlock").onclick=async()=>{
+const why=document.getElementById("why"),value=document.getElementById("pass").value.trim();why.textContent="Checking…";
+try{const res=await fetch("https://api.github.com/repos/Abramlin/school-bag-helper",{headers:{Authorization:"Bearer "+value},cache:"no-store"});
+if(!res.ok||!(await res.json()).permissions?.push)throw 0;
+document.getElementById("token").value=value;document.body.classList.remove("locked")}
+catch(e){why.textContent="Not allowed. Check your token and internet."}};
+</script>
+</body></html>
