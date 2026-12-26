@@ -62,7 +62,7 @@ document.querySelector("aiconnect-chat").tools={
 async listTools(){return[{name:"search_prices",description:"Returns the whole school item price library in naira.",inputSchema:{type:"object",properties:{}}}]},
 async callTool(){return JSON.stringify(LIB)}};
 let i=0;const T="Ask me anything!";setInterval(()=>{i=(i+1)%(T.length+12);say.textContent=T.slice(0,i)},130);
-</script><script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.26/dist/aiconnect-elements.js" data-site-key="tpk_uOZ5XygTgLegjE12Lej5b9-o" defer></script>
+</script><script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.27/dist/aiconnect-elements.js" data-site-key="tpk_uOZ5XygTgLegjE12Lej5b9-o" defer></script>
 <script>
 // Show the face only when the chat says the free answers are used up.
 setInterval(()=>{const c=document.querySelector("aiconnect-chat");
